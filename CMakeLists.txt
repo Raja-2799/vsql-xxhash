@@ -48,11 +48,14 @@ message(STATUS "VillageSQL include dir: ${VillageSQL_INCLUDE_DIR}")
 # Create the hello world shared library
 add_library(vsql_xxhash SHARED
     src/xxhash.cc
+    third_party/xxhash/xxhash.c
 )
 
 # Include directories
 target_include_directories(vsql_xxhash PRIVATE
     ${VillageSQLExtensionFramework_INCLUDE_DIR}
+    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/xxhash
+
 )
 
 # Create the VEB package
