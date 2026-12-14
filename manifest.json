@@ -1,7 +1,7 @@
 {
-  "name": "vsql_extension_template",
-  "version": "1.0.0",
-  "description": "Template project for creating VillageSQL extensions",
-  "author": "Your Name",
+  "name": "vsql_xxhash",
+  "version": "0.1.0",
+  "description": "Fast non-cryptographic hash functions using xxHash",
+  "author": "Rajamanickam",
   "license": "GPL-2.0"
 }
