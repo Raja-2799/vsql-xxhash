@@ -1,0 +1,24 @@
+INSTALL EXTENSION vsql_xxhash;
+
+--echo # XXH64 seed-zero reference vectors and signed values
+SELECT xxh64('') AS empty_string,
+xxh64('abc') AS positive_result,
+xxh64('a') AS negative_result,
+xxh64('The quick brown fox jumps over the lazy dog') AS long_string;
+
+--echo # NULL, Unicode, embedded NUL and deterministic output
+SELECT xxh64(NULL) IS NULL AS null_is_null,
+xxh64(CONVERT(X'E99BAA' USING utf8mb4)) AS unicode_snow,
+xxh64(_binary X'610062') AS embedded_nul,
+xxh64('abc') = xxh64('abc') AS repeatable;
+
+--echo # Signed return preserves all original 64 hash bits
+SELECT HEX(CAST(xxh64('a') AS UNSIGNED)) AS hash_bits;
+
+--echo # VEF INT is exposed as a SQL BIGINT
+CREATE TABLE xxh64_return_type AS SELECT xxh64('abc') AS value;
+SELECT DATA_TYPE FROM INFORMATION_SCHEMA.COLUMNS
+WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'xxh64_return_type';
+DROP TABLE xxh64_return_type;
+
+UNINSTALL EXTENSION vsql_xxhash;

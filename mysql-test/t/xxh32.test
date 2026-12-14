@@ -1,0 +1,20 @@
+# Install extension
+INSTALL EXTENSION vsql_xxhash;
+
+--echo # XXH32 seed-zero reference vectors
+SELECT xxh32('') AS empty_string,
+       xxh32('a') AS one_byte,
+       xxh32('abc') AS short_string,
+       xxh32('The quick brown fox jumps over the lazy dog') AS long_string;
+
+--echo # NULL, empty string and deterministic output
+SELECT xxh32(NULL) IS NULL AS null_is_null,
+       xxh32('') = 46947589 AS empty_matches_reference,
+       xxh32('abc') = xxh32('abc') AS repeatable;
+
+--echo # Unicode UTF-8 and embedded NUL are hashed as bytes
+SELECT xxh32(CONVERT(X'E99BAA' USING utf8mb4)) AS unicode_snow,
+       xxh32(_binary X'610062') AS embedded_nul;
+
+--echo # Cleanup
+UNINSTALL EXTENSION vsql_xxhash;

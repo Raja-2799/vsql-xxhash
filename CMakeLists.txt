@@ -45,7 +45,7 @@ find_package(VillageSQL REQUIRED)
 message(STATUS "VillageSQL SDK found at: ${VillageSQL_PREFIX}")
 message(STATUS "VillageSQL include dir: ${VillageSQL_INCLUDE_DIR}")
 
-# Create the hello world shared library
+# Create the extension shared library
 add_library(vsql_xxhash SHARED
     src/xxhash.cc
     third_party/xxhash/xxhash.c

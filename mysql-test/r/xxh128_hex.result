@@ -1,0 +1,25 @@
+INSTALL EXTENSION vsql_xxhash;
+# XXH3_128bits seed-zero reference vectors in canonical byte order
+SELECT xxh128_hex('') AS empty_string,
+xxh128_hex('abc') AS short_string,
+xxh128_hex('The quick brown fox jumps over the lazy dog') AS long_string;
+empty_string	short_string	long_string
+99aa06d3014798d86001c324468d497f	06b05ab6733a618578af5f94892f3950	ddd650205ca3e7fa24a1cc2e3a8a7651
+# NULL, Unicode and embedded NUL
+SELECT xxh128_hex(NULL) IS NULL AS null_is_null,
+xxh128_hex(CONVERT(X'E99BAA' USING utf8mb4)) AS unicode_snow,
+xxh128_hex(_binary X'610062') AS embedded_nul;
+null_is_null	unicode_snow	embedded_nul
+1	077a7da707cd3876ca213ae0dc59d832	39797789ed4c7ea0d5a06cd078125351
+# Fixed-width lowercase output and leading zero preservation
+SELECT LENGTH(xxh128_hex('abc')) AS hex_length,
+xxh128_hex('abc') REGEXP '^[0-9a-f]{32}$' AS lowercase_hex,
+xxh128_hex('xxh128-leading-zero-273') AS leading_zero_hash,
+LEFT(xxh128_hex('xxh128-leading-zero-273'), 1) = '0' AS keeps_leading_zero;
+hex_length	lowercase_hex	leading_zero_hash	keeps_leading_zero
+32	1	003ac3e090466ee33255df563e8aad19	1
+# Deterministic output
+SELECT xxh128_hex('abc') = xxh128_hex('abc') AS repeatable;
+repeatable
+1
+UNINSTALL EXTENSION vsql_xxhash;
